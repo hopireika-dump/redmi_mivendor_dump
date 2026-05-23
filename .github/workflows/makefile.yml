@@ -1,0 +1,27 @@
+name: Makefile CI
+
+on:
+  push:
+    branches: [ "missi_phone_global-user-13-TKQ1.221114.001-V14.0.7.0.TMGMIXM-release-keys" ]
+  pull_request:
+    branches: [ "missi_phone_global-user-13-TKQ1.221114.001-V14.0.7.0.TMGMIXM-release-keys" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: configure
+      run: ./configure
+
+    - name: Install dependencies
+      run: make
+
+    - name: Run check
+      run: make check
+
+    - name: Run distcheck
+      run: make distcheck
